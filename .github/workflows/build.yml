@@ -1,5 +1,7 @@
 name: Build APK
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,3 +22,7 @@ jobs:
         with:
           name: keyboard-apk
           path: app/build/outputs/apk/debug/*.apk
+      - name: Publish the download link
+        run: gh release create "build-${{ github.run_number }}" app/build/outputs/apk/debug/Global3DKeyboard-debug.apk --title "Global 3D Keyboard" --notes "Latest build" --latest
+        env:
+          GH_TOKEN: ${{ github.token }}
